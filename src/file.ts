@@ -1,9 +1,7 @@
 import fs from 'node:fs';
-import path from 'node:path';
 
 export function parseFile(inputPath: string) {
-  const pathToFile = path.resolve(__dirname, inputPath);
-  const content = fs.readFileSync(pathToFile, { encoding: 'utf-8' }).trim();
+  const content = fs.readFileSync(inputPath, { encoding: 'utf-8' }).trim();
   return content.split('\n');
 }
 

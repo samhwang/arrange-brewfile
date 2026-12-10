@@ -20,7 +20,7 @@ jobs:
         uses: ./.github/actions/setup-node-deps
 
       - name: Run linting
-        run: pnpm run ci
+        run: pnpm run lint
 
   test:
     runs-on: ubuntu-latest

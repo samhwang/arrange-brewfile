@@ -1,9 +1,10 @@
-import { defineConfig } from 'tsup';
+import { defineConfig } from 'tsdown';
 
 export default defineConfig({
   entry: ['bin/index.ts'],
   outDir: 'dist',
-  format: ['cjs', 'esm'],
-  minify: true,
+  format: ['esm'],
+  dts: true,
   sourcemap: true,
+  clean: true,
 });

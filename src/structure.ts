@@ -23,9 +23,6 @@ export type WhalebrewLine = z.infer<typeof WhalebrewLine>;
 export const VscodeLine = z.string().startsWith('vscode');
 export type VscodeLine = z.infer<typeof VscodeLine>;
 
-export function isInGroup<TSchema extends z.ZodString, TResult extends z.infer<z.ZodString>>(
-  line: string,
-  schema: TSchema
-): line is TResult {
+export function isInGroup<TSchema extends z.ZodString, TResult extends z.infer<z.ZodString>>(line: string, schema: TSchema): line is TResult {
   return schema.safeParse(line).success;
 }

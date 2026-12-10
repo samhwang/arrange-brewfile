@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+
 import { arrangeBrewfile } from './arrange';
 
 const consoleErrorSpy = vi.spyOn(console, 'error');
@@ -163,16 +164,8 @@ describe('Arrange Brewfile', () => {
     });
 
     it('Should contain 1 of each packages', () => {
-      const input = [
-        'tap "aws/tap"',
-        'brew "xz"',
-        'cask "fork"',
-        'mas "GarageBand", id: 682658836',
-        'whalebrew "whalebrew/wget"',
-        'vscode "rome.rome"',
-      ];
-      const expected =
-        'tap "aws/tap"\n\nbrew "xz"\n\ncask "fork"\n\nmas "GarageBand", id: 682658836\n\nwhalebrew "whalebrew/wget"\n\nvscode "rome.rome"';
+      const input = ['tap "aws/tap"', 'brew "xz"', 'cask "fork"', 'mas "GarageBand", id: 682658836', 'whalebrew "whalebrew/wget"', 'vscode "rome.rome"'];
+      const expected = 'tap "aws/tap"\n\nbrew "xz"\n\ncask "fork"\n\nmas "GarageBand", id: 682658836\n\nwhalebrew "whalebrew/wget"\n\nvscode "rome.rome"';
 
       const output = arrangeBrewfile(input);
 

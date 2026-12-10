@@ -1,14 +1,5 @@
 import { DEFAULT_EXCLUDE_OPTIONAL_CONFIG, type ExcludeOptionalParams } from './config';
-import {
-  BrewLine,
-  type BrewStructure,
-  CaskLine,
-  MasLine,
-  TapLine,
-  VscodeLine,
-  WhalebrewLine,
-  isInGroup,
-} from './structure';
+import { BrewLine, type BrewStructure, CaskLine, MasLine, TapLine, VscodeLine, WhalebrewLine, isInGroup } from './structure';
 
 export function parseBrewStructure(input: string[], excludeOptionalParams?: ExcludeOptionalParams) {
   const excludeOptionalConfig = { ...DEFAULT_EXCLUDE_OPTIONAL_CONFIG, ...excludeOptionalParams };
